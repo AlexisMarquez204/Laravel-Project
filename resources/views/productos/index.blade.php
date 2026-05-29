@@ -8,33 +8,42 @@
 
 @section('content')
     <p>Welcome to this beautiful admin panel.</p>
-    <table>
-        <thead>
-            <tr>
-                <th scope="col">Nombre</th>
-                <th scope="col">Precio</th>
-                <th scope="col">Existencias</th>
-                <th scope="col">Acciones</th>
-            </tr>
-        </thead>
 
-        <tbody>
-            <tr>
-                <th scope="row">id</th>
-                <td>codigo</td>
-                <td>descripcion</td>
-                <td>precio</td>
-                <td>existencias</td>
-                <td>
-                    <a class="btn btn-primary" href="{{route('producto.nuevo')}}">Editar</a>
-                    <button class="btn btn-danger">Eliminar</button>
-                </td>
+<table class="table">
+    <thead>
+        <tr>
+            <th scope="col">ID</th>
+            <th scope="col">Código</th>
+            <th scope="col">Descripción</th>
+            <th scope="col">Precio</th>
+            <th scope="col">Existencias</th>
+            <th scope="col">Acciones</th>
+        </tr>
+    </thead>
 
-            </tr>
+    <tbody>
+    @foreach ($productos as $item)
+        <tr>
+            <td>{{ $item->id }}</td>
+            <td>{{ $item->codigo }}</td>
+            <td>{{ $item->nombre }}</td>
+            <td>{{ $item->precio }}</td>
+            <td>{{ $item->existencia }}</td>
+            <td>
+                <a class="btn btn-primary"
+                   href="{{ route('productos.edit', $item->id) }}">
+                    Editar
+                </a>
 
-        </tbody>
-
-    </table>
+                <a class="btn btn-danger"
+                   href="{{ route('productos.eliminar', $item->id) }}">
+                    Eliminar
+                </a>
+            </td>
+        </tr>
+    @endforeach
+</tbody>
+</table>
 @stop
 
 @section('css')

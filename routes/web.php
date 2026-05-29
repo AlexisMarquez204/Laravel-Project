@@ -14,6 +14,10 @@ Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name
 Route::get('productos', [ProductosController::class, 'index'])->name('productos');
 Route::get('producto/nuevo', [ProductosController::class, 'create'])->name('producto.nuevo');
 Route::post('productos/guardar', [ProductosController::class, 'store'])->name('productos.guardar');
-Route::delete('productos/eliminar/{id}', [ProductosController::class, 'delete'])->name('productos.eliminar');
+Route::get('productos/eliminar/{id}', [ProductosController::class, 'delete']) ->name('productos.eliminar');
+Route::get('productos/editar/{id}', [ProductosController::class, 'edit']) ->name('productos.edit');
 
 
+Auth::routes();
+
+Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
